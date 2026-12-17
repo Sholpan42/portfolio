@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Портфолио проекта TLS Security Analyzer">
+  <title>TLS Security Analyzer — Project Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar"><a class="brand" href="#top"><img class="brand-icon" src="assets/tls-security-analyzer-icon.png" alt="Значок TLS Security Analyzer"><span>Security Analyzer</span></a><button class="menu-button" aria-label="Открыть навигацию">☰</button><nav><a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#architecture">Архитектура</a><a href="#demo">Демонстрация</a></nav></header>
+  <main id="top">
+    <section class="hero section"><div class="hero-copy reveal"><p class="eyebrow"><span></span> INFORMATION SECURITY · PROJECT SHOWCASE</p><h1>TLS Security<br><em>Analyzer</em></h1><p class="lead">Настольный инструмент для анализа TLS/SSL-соединений и проверки конфигураций серверов.</p><div class="tag-row"><span>Python</span><span>CustomTkinter</span><span>TLS/SSL</span><span>HSTS</span></div><div class="actions"><a class="button primary" href="#demo">Смотреть результаты <b>↘</b></a><span class="button muted" title="Ссылка на репозиторий не была предоставлена">GitHub · ссылка не предоставлена</span></div><div class="hero-facts"><span><b>5</b> фактических сканов</span><span><b>4</b> уровня статуса</span><span><b>JSON + PDF</b> отчёты</span></div></div><figure class="terminal dashboard-preview reveal"><img src="assets/dashboard-history.svg" alt="Dashboard TLS Security Analyzer с историей пяти проверок"><figcaption>Dashboard · история пяти выполненных проверок</figcaption></figure><div class="hero-number">01 <span>/</span> 01</div></section>
+
+    <section id="about" class="section about"><div class="section-intro reveal"><p class="eyebrow">01 · КОНТЕКСТ</p><h2>Проверка, которая превращает настройки TLS в понятную картину риска.</h2></div><div class="about-grid"><p class="body-copy reveal">TLS Security Analyzer подключается к указанному домену по HTTPS, получает сведения о сертификате и соединении, последовательно проверяет поддержку версий TLS и наличие HSTS. Результат объединяется в статус, риск-оценку и рекомендации.</p><div class="purpose-card reveal"><span class="card-index">ПРАКТИЧЕСКАЯ ЦЕННОСТЬ</span><p>Подходит для первичной проверки публичного сервера: перед аудитом, при контроле конфигурации или для быстрой диагностики проблем соединения.</p></div></div></section>
+
+    <section id="features" class="section"><div class="section-head reveal"><div><p class="eyebrow">02 · ФУНКЦИОНАЛЬНОСТЬ</p><h2>Что реализовано</h2></div><p>Каждая возможность ниже подтверждена исходным кодом проекта.</p></div><div class="feature-grid">
+      <article class="feature-card reveal"><span class="icon">⌁</span><h3>Проверка TLS 1.0–1.3</h3><p>Создаёт отдельное соединение для каждой версии протокола и фиксирует её доступность на порту 443.</p><code>ssl.SSLContext</code></article>
+      <article class="feature-card reveal"><span class="icon">◇</span><h3>Сертификат и соединение</h3><p>Получает версию текущего TLS, шифр, издателя, IP-адрес, срок действия и факт доверенной проверки сертификата.</p><code>getpeercert() · cipher()</code></article>
+      <article class="feature-card reveal"><span class="icon">↗</span><h3>Проверка HSTS</h3><p>Выполняет HTTPS HEAD-запрос и ищет заголовок Strict-Transport-Security в ответе сервера.</p><code>urllib.request</code></article>
+      <article class="feature-card reveal"><span class="icon">%</span><h3>Оценка риска</h3><p>Рассчитывает оценку от 0 до 100 с учётом ошибок соединения, устаревших TLS, HSTS и состояния сертификата.</p><code>Critical · High · Medium · Low</code></article>
+      <article class="feature-card reveal"><span class="icon">▤</span><h3>История сканирований</h3><p>Сохраняет время, домен, статус и ошибку в <code>events.jsonl</code>; дашборд показывает сводку и последние события.</p><code>JSON Lines</code></article>
+      <article class="feature-card reveal"><span class="icon">↓</span><h3>Отчётность</h3><p>После сканирования автоматически формирует JSON и PDF-отчёт; PDF создаётся через ReportLab с текстовым резервным вариантом.</p><code>JSON · PDF · ReportLab</code></article>
+    </div></section>
+
+    <section id="stack" class="section stack"><div class="section-intro reveal"><p class="eyebrow">03 · ТЕХНОЛОГИИ</p><h2>Стек, который виден в исходнике.</h2></div><div class="stack-grid"><div class="stack-card reveal"><b>Python</b><span>Язык приложения и логики сканирования.</span></div><div class="stack-card reveal"><b>CustomTkinter</b><span>Тёмный графический интерфейс: Dashboard, Scan, Logs, About.</span></div><div class="stack-card reveal"><b>ssl + socket</b><span>TLS-рукопожатие, получение сертификата, версия протокола и шифр.</span></div><div class="stack-card reveal"><b>urllib</b><span>HEAD-проверка заголовка HSTS.</span></div><div class="stack-card reveal"><b>python-dateutil</b><span>Разбор даты истечения сертификата.</span></div><div class="stack-card reveal"><b>ReportLab</b><span>Формирование стилизованного PDF-отчёта при наличии библиотеки.</span></div></div></section>
+
+    <section id="architecture" class="section architecture"><div class="section-head reveal"><div><p class="eyebrow">04 · АРХИТЕКТУРА</p><h2>Поток одного сканирования</h2></div><p>От пользовательского ввода до сохранённого результата.</p></div><div class="diagram reveal"><div class="node input"><small>01 · GUI</small><b>Домен</b><span>нормализация URL</span></div><div class="arrow">→</div><div class="node core"><small>02 · SCAN WORKER</small><b>Параллельный поток</b><span>без блокировки интерфейса</span></div><div class="arrow">→</div><div class="node checks"><small>03 · ПРОВЕРКИ</small><b>Certificate · TLS · HSTS</b><span>ssl / socket / urllib</span></div><div class="arrow">→</div><div class="node result"><small>04 · РЕЗУЛЬТАТ</small><b>Статус и риск</b><span>UI · JSON · PDF · log</span></div></div><div class="arch-notes"><p><b>Классификация:</b> недоступность, ошибка TLS-рукопожатия, устаревшие протоколы, сочетание TLS 1.2/1.3 и HSTS.</p><p><b>Хранение:</b> журнал <code>logs/events.jsonl</code> и отчёты в <code>reports/</code>.</p></div></section>
+
+    <section id="demo" class="section demo"><div class="section-head reveal"><div><p class="eyebrow">05 · ДЕМОНСТРАЦИЯ</p><h2>История фактических проверок</h2></div><p>Пять запусков 17 декабря 2026 года через логику TLS Security Analyzer.</p></div><div class="scan-levels reveal"><article class="level excellent"><span>01 · github.com</span><strong>Excellent</strong><p>TLS 1.3 · HSTS · доверенный сертификат</p><b>0 / 100</b></article><article class="level good"><span>02 · google.com</span><strong>Good</strong><p>TLS 1.3 · HSTS не обнаружен</p><b>20 / 100</b></article><article class="level warning"><span>03 · badssl.com</span><strong>Warning</strong><p>TLS 1.2 · HSTS не обнаружен</p><b>30 / 100</b></article><article class="level critical"><span>04–05 · тестовые TLS-узлы</span><strong>Critical</strong><p>Ошибка соединения / TLS-рукопожатия</p><b>100 / 100</b></article></div><div class="showcase-grid"><figure class="showcase-card reveal"><img src="assets/github-live-result.svg" alt="Результат фактического сканирования github.com"><figcaption><b>Результат: github.com</b><span>Excellent · TLSv1.3 · 0/100</span></figcaption></figure><figure class="showcase-card reveal"><a href="assets/github_live_scan_20261217.pdf" target="_blank"><img src="assets/github-live-report-1.png" alt="PDF-отчёт фактического сканирования github.com"></a><figcaption><b>PDF-отчёт: github.com</b><span>Открыть полный отчёт ↗</span></figcaption></figure></div></section>
+
+    <section class="section skills"><div class="section-intro reveal"><p class="eyebrow">06 · ПРАКТИЧЕСКИЕ НАВЫКИ</p><h2>Что демонстрирует проект</h2></div><div class="skill-list reveal"><div><b>Network Security</b><span>Работа с портом 443, DNS-ошибками, тайм-аутами и TLS-рукопожатием.</span></div><div><b>TLS/SSL & Certificates</b><span>Анализ версий протокола, шифра, издателя и срока действия сертификата.</span></div><div><b>Security Analysis</b><span>Правила классификации, риск-оценка и рекомендации по найденным признакам.</span></div><div><b>Python GUI Development</b><span>Многоэкранный интерфейс, фоновый поток и отрисовка результата в CustomTkinter.</span></div><div><b>Structured Reporting</b><span>JSONL-журналирование и автоматическое создание JSON/PDF-отчётов.</span></div></div></section>
+
+    <section class="section technical"><p class="eyebrow">07 · ТЕХНИЧЕСКАЯ СПРАВКА</p><div class="tech-grid"><div><h3>Структура данных</h3><pre>logs/
+└── events.jsonl
+reports/
+├── report_*.json
+└── report_*.pdf</pre></div><div><h3>Пример ввода</h3><pre>example.com
+https://example.com/path
+example.com:443</pre></div><div><h3>Выходные поля</h3><pre>status, risk_score, current_tls
+cipher, tls_versions, summary
+risk_analysis, pdf_report</pre></div></div></section>
+  </main>
+  <footer><div class="brand"><img class="brand-icon" src="assets/tls-security-analyzer-icon.png" alt=""><span>Security Analyzer</span></div><p>Portfolio / Information Security / 2026</p><a href="#top">Наверх ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
