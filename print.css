@@ -1,0 +1,14 @@
+@page { size: A4; margin: 10mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { background: #080b10; }
+  body { background: #080b10; }
+  .topbar { position: static; max-width: none; padding: 0 8px; }
+  .section { max-width: none; padding: 16mm 8px; break-inside: avoid; }
+  .hero { min-height: auto; padding-top: 13mm; padding-bottom: 13mm; }
+  .hero-number, .menu-button, .noise { display: none !important; }
+  .feature-card, .stack-card, .level, .showcase-card, .skill-list > div, .tech-grid > div { break-inside: avoid; }
+  .feature-grid, .stack-grid, .showcase-grid, .demo-grid { break-inside: avoid; }
+  .dashboard-preview img { max-height: 142mm; object-fit: contain; }
+  footer { max-width: none; padding: 10mm 8px; }
+}
